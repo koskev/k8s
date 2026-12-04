@@ -190,7 +190,7 @@
     },
     chhoto: {
       image: 'sintan1729/chhoto-url',
-      tag: '7.11.10@sha256:be4889f1b78df840a002c370a760a097ac0c81e5e70d9c05e61575464cce79e6',
+      tag: '7.11.12@sha256:d1aa8ff88fd2c2ce4f4fe644a451cb82456ff76b2a7a6177b41b0125050981d5',
     },
     nodered: {
       image: 'nodered/node-red',
