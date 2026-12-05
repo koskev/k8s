@@ -290,7 +290,7 @@
     },
     syncyomi: {
       image: 'ghcr.io/syncyomi/syncyomi',
-      tag: 'v1.7.4@sha256:7d51b3fa619e6913ca175b9f3b2d1cf8d96c87dd7a51c521f97667d5a07bead5',
+      tag: 'v1.8.1@sha256:d2aa70c63d61c64b20fab54362f0ce54d2a85fa2fa5750e61e25c4914397ca1a',
     },
     bookorbit: {
       image: 'ghcr.io/bookorbit/bookorbit',
