@@ -210,7 +210,7 @@
     },
     cups: {
       image: 'ydkn/cups',
-      tag: 'latest@sha256:f67750d2d46d2f651a1c416af7af4486a8fb8814aa0bbf829fbe51ad34fb8bf9',
+      tag: 'latest@sha256:ad77c48ac20e53f1fed473a8419542c3b94a8ce850e3fcf5c1bf763585ad63cc',
     },
     syncthing: {
       image: 'syncthing/syncthing',
