@@ -274,7 +274,7 @@
     },
     borg_server: {
       image: 'horaceworblehat/borg-server',
-      tag: '2.8.46@sha256:cd91190ab3beb7e678ee372f87dfceed44fac6ade9d17f7a686c4254eb79667a',
+      tag: '2.9.8@sha256:2e19a2b321bc9ab8e34c61c19d8e67674694f9051b6a0d827b6f9a222e04fae5',
     },
     borgmatic: {
       image: 'ghcr.io/borgmatic-collective/borgmatic',
