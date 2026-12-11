@@ -186,7 +186,7 @@
     },
     esphome: {
       image: 'ghcr.io/esphome/esphome',
-      tag: '2026.11.1@sha256:eb1a5383cb1ce62df8683d7d728deaa5d8d78f0de0c6dccc9e3215cda53a1c6f',
+      tag: '2026.11.3@sha256:8a5dce607bbb74329710d272a093a77f4259cd5c57a072e59241f1239454f58f',
     },
     chhoto: {
       image: 'sintan1729/chhoto-url',
