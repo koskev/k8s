@@ -38,7 +38,7 @@
     cnpg: {
       chart: 'cloudnative-pg',
       repoURL: 'https://cloudnative-pg.github.io/charts',
-      targetRevision: '0.29.2',
+      targetRevision: '0.30.0',
     },
     emqx: {
       chart: 'emqx',
