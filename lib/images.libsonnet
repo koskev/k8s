@@ -194,7 +194,7 @@
     },
     nodered: {
       image: 'nodered/node-red',
-      tag: '4.1.18-18@sha256:14fcb3021503e255b17659599c0938b90101b9e9b23c0a692050b1e0b0b69012',
+      tag: '4.1.20-18@sha256:ed61608720260bcb1228fb2a436117acee7136d0bc64864dedb5ed14f767fab0',
     },
     pihole: {
       image: 'pihole/pihole',
