@@ -138,7 +138,7 @@
     },
     signal_bridge: {
       image: 'dock.mau.dev/mautrix/signal',
-      tag: 'v0.2611.0@sha256:5e6e8f4a9b840e71484e330538a73994a8b31bc11a10054ef662971019bc2d2f',
+      tag: 'v0.2612.0@sha256:53ceb6e558d5385c6ad7462b5918d13bedc0957925f7d918d935ef41f29a0928',
     },
     whatsapp_bridge: {
       image: 'dock.mau.dev/mautrix/whatsapp',
