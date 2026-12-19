@@ -93,7 +93,7 @@
     flannel: {
       chart: 'flannel',
       repoURL: 'https://flannel-io.github.io/flannel',
-      targetRevision: 'v0.28.11',
+      targetRevision: 'v0.29.0',
     },
     metrics_server: {
       chart: 'metrics-server',
