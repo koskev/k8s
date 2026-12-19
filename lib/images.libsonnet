@@ -108,7 +108,7 @@
     ingress_traefik: {
       chart: 'traefik',
       repoURL: 'https://traefik.github.io/charts',
-      targetRevision: '43.1.0',
+      targetRevision: '43.3.1',
     },
     immich: {
       chart: 'immich',
