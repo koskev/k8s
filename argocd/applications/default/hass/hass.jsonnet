@@ -42,6 +42,18 @@ local service_name = '%s-service' % name;
   k8s.v1.configmap('hass-rules-nickel', namespace, {
     'rules.ncl': importstr 'rules.ncl',
   }),
+  k8s.v1.configmap('hass-configuration', namespace, {
+    'configuration.yaml': std.manifestYamlDoc({
+      logger: {
+        default: 'debug',
+      },
+      default_config: {},
+      http: {
+        use_x_forwarded_for: true,
+        trusted_proxies: ['10.0.0.0/8'],
+      },
+    }),
+  }),
   k8s.apps.statefulSet(
     name='%s-deployment' % name,
     namespace=namespace,
@@ -95,8 +107,13 @@ local service_name = '%s-service' % name;
               mountPath: '/config',
             },
             {
+              name: 'hass-configuration',
+              mountPath: '/config/configuration.yaml',
+              subPath: 'configuration.yaml',
+            },
+            {
               name: 'hass-rules',
-              mountPath: '/rules',
+              mountPath: '/config/rules',
             },
             {
               name: 'db-config',
@@ -131,8 +148,12 @@ local service_name = '%s-service' % name;
         {
           name: 'hass-config',
           hostPath: {
-            path: '/mnt/shared_data/k8s/hass/config',
+            path: '/mnt/shared_data/k8s/hass_new/config',
           },
+        },
+        {
+          name: 'hass-configuration',
+          configMap: { name: 'hass-configuration' },
         },
         {
           name: 'hass-rules-nickel',
