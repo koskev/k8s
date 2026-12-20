@@ -39,6 +39,9 @@ local service_name = '%s-service' % name;
     issuer='kokev-issuer',
     ingressClass=globals.ingress.internal.name,
   ),
+  k8s.v1.configmap('hass-rules-nickel', namespace, {
+    'rules.ncl': importstr 'rules.ncl',
+  }),
   k8s.apps.statefulSet(
     name='%s-deployment' % name,
     namespace=namespace,
@@ -48,6 +51,34 @@ local service_name = '%s-service' % name;
         runAsUser: 1000,
         runAsGroup: 1000,
       },
+      initContainers: [
+        {
+          name: 'render-nickel',
+          image: 'nixos/nix',
+          securityContext: {
+            runAsUser: 0,
+          },
+          volumeMounts: [
+            {
+              name: 'hass-rules-nickel',
+              mountPath: '/nickel',
+            },
+            {
+              name: 'hass-rules',
+              mountPath: '/rules',
+            },
+          ],
+          command: ['/bin/sh', '-c'],
+          env: [
+            { name: 'HOME', value: '/tmp' },
+            { name: 'XDG_CACHE_HOME', value: '/tmp/.cache' },
+            { name: 'USER', value: 'root' },
+          ],
+          args: [
+            'id;ls -hal /nickel; nix run --experimental-features "flakes nix-command" nixpkgs#nickel -- export --format yaml /nickel/*.ncl -o /rules/automations.yaml',
+          ],
+        },
+      ],
       containers: [
         {
           name: 'hass',
@@ -62,6 +93,10 @@ local service_name = '%s-service' % name;
             {
               name: 'hass-config',
               mountPath: '/config',
+            },
+            {
+              name: 'hass-rules',
+              mountPath: '/rules',
             },
             {
               name: 'db-config',
@@ -98,6 +133,14 @@ local service_name = '%s-service' % name;
           hostPath: {
             path: '/mnt/shared_data/k8s/hass/config',
           },
+        },
+        {
+          name: 'hass-rules-nickel',
+          configMap: { name: 'hass-rules-nickel' },
+        },
+        {
+          name: 'hass-rules',
+          emptyDir: {},
         },
         {
           name: 'db-config',
