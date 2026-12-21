@@ -278,7 +278,7 @@
     },
     borgmatic: {
       image: 'ghcr.io/borgmatic-collective/borgmatic',
-      tag: '2.2.2@sha256:66da4e0545e884feb48aea663326be6b64eeebe76714449a633796d06904e95b',
+      tag: '2.2.3@sha256:706e759901ffe740e374ebc5d5cc9fcb6629e63b56cc845ad88097c45e00ee1e',
     },
     postgres: {
       image: 'ghcr.io/cloudnative-pg/postgresql',
