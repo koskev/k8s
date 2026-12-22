@@ -3,7 +3,7 @@
     argocd: {
       chart: 'argo-cd',
       repoURL: 'https://argoproj.github.io/argo-helm',
-      targetRevision: '10.20.12',
+      targetRevision: '10.20.13',
     },
     synapse: {
       chart: 'matrix-synapse',
