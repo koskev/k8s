@@ -18,7 +18,7 @@
     cert_manager: {
       chart: 'cert-manager',
       repoURL: 'https://charts.jetstack.io',
-      targetRevision: 'v1.21.3',
+      targetRevision: 'v1.22.0',
     },
     cert_manager_desec_http: {
       chart: 'cert-manager-webhook-desec-http',
