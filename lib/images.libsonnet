@@ -270,7 +270,7 @@
     },
     immich_machine_learning: {
       image: 'ghcr.io/immich-app/immich-machine-learning',
-      tag: 'v2.7.5@sha256:a2501141440f10516d329fdfba2c68082e19eb9ba6016c061ac80d23beadf7f3',
+      tag: 'v4.0.1@sha256:0d8d2f2fcb6da353f4b1ed033300f96748b4a22153bea0d7c47f95053637ccc5',
     },
     borg_server: {
       image: 'horaceworblehat/borg-server',
