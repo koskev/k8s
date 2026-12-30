@@ -254,7 +254,7 @@
     },
     fittrackee: {
       image: 'ghcr.io/samr1/fittrackee',
-      tag: 'v1.4.0@sha256:0284cdd858df1897951a18614a4d68aaa5a5643e97b49992dbdb130631089f81',
+      tag: 'v1.4.1@sha256:a2c627a0f882c084916cc23563f25c836c02882ee98f2b0a071cb5f537040aec',
     },
     anubis: {
       image: 'ghcr.io/techarohq/anubis',
