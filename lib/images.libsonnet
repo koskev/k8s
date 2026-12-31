@@ -266,7 +266,7 @@
     },
     immich: {
       image: 'ghcr.io/immich-app/immich-server',
-      tag: 'v2.7.5@sha256:c15bff75068effb03f4355997d03dc7e0fc58720c2b54ad6f7f10d1bc57efaa5',
+      tag: 'v4.0.1@sha256:f77527b0defb6cb2a031913d654664096258383d80888cae77c15661b9593907',
     },
     immich_machine_learning: {
       image: 'ghcr.io/immich-app/immich-machine-learning',
