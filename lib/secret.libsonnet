@@ -92,7 +92,7 @@ local k8s = import 'k8s.libsonnet';
       },
     },
   ],
-  externalSecretExtract(name, namespace, key=name, labels={}, additionalDataFrom=[], templateData={}, secretStoreRef={ kind: 'ClusterSecretStore', name: 'vault-secrets' }, manifest=null, templateFrom=[], annotations={}):: {
+  externalSecretExtract(name, namespace, key=name, labels={}, additionalDataFrom=[], templateData={}, secretStoreRef={ kind: 'ClusterSecretStore', name: 'vault-secrets' }, manifest=null, templateFrom=[], annotations={}, data={}):: {
     apiVersion: 'external-secrets.io/v1',
     kind: 'ExternalSecret',
     metadata: {
@@ -126,6 +126,7 @@ local k8s = import 'k8s.libsonnet';
           key: key,
         },
       }] + additionalDataFrom,
+      [if std.length(data) > 0 then 'data']: data,
     },
   },
   // TODO: support multiple sources

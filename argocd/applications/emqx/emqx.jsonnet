@@ -1,5 +1,6 @@
 function(input=import 'defaultInput.libsonnet')
   local chart = (import 'images.libsonnet').helm.emqx;
+  local valkey = import 'lib/utils/valkey.libsonnet';
   local k8s = import 'k8s.libsonnet';
 
   local cnpgConfig = import 'argocd/applications/postgres/cnpg/config.libsonnet';
@@ -8,13 +9,34 @@ function(input=import 'defaultInput.libsonnet')
   local namespace = 'emqx';
   local configName = 'emqx-config';
   local domain = 'emqx.%s' % input.globals.config.domain;
+  local valkeySecretName = '%s-valkey' % name;
+  local valkeyName = '%s-valkey-auth' % name;
 
   local secretName = 'emqx-secret';
   k8s.secret.secretStoreKubernetes('%s-store' % name, namespace) +
+  valkey.newWithData(valkeyName, namespace, valkeySecretName)
+  +
   [
     k8s.v1.namespace(namespace),
     k8s.db.database(name, namespace),
     k8s.db.user(name, namespace, privileges='READ'),
+    k8s.secret.externalSecretExtract(
+      name=valkeySecretName,
+      namespace=namespace,
+      key='emqx-users',
+      templateData={
+        VALKEY_PASSWORD: '{{ .valkey_password }}',
+        data: |||
+          FLUSHDB
+          {{- range $user, $pass := . }}
+          {{- if ne $user "valkey_password" }}
+          {{- $salt := printf "emqx-salt-%s" $user | sha256sum | trunc 16 }}
+          HSET mqtt_user:{{ $user }} password_hash "{{ printf "%s%s" $pass $salt | sha256sum }}" salt "{{ $salt }}" is_superuser 0
+          {{- end }}
+          {{- end }}
+        |||,
+      },
+    ),
     k8s.secret.externalSecretExtract(
       secretName,
       namespace,
@@ -28,10 +50,29 @@ function(input=import 'defaultInput.libsonnet')
         EMQX_AUTHENTICATION__2__ENDPOINT: 'https://cluster.local',
         EMQX_AUTHENTICATION__2__FROM: 'password',
         EMQX_AUTHENTICATION__2__SSL__CACERTFILE: '/var/run/secrets/kubernetes.io/serviceaccount/ca.crt',
+        EMQX_AUTHENTICATION__3__MECHANISM: 'password_based',
+        EMQX_AUTHENTICATION__3__BACKEND: 'redis',
+        EMQX_AUTHENTICATION__3__REDIS_TYPE: 'single',
+        EMQX_AUTHENTICATION__3__SERVER: '%s:6379' % valkeyName,
+        EMQX_AUTHENTICATION__3__DATABASE: '0',
+        EMQX_AUTHENTICATION__3__PASSWORD: '{{ .valkey_password }}',
+        EMQX_AUTHENTICATION__3__CMD: 'HMGET mqtt_user:${username} password_hash salt',
+        EMQX_AUTHENTICATION__3__PASSWORD_HASH_ALGORITHM__NAME: 'sha256',
+        EMQX_AUTHENTICATION__3__PASSWORD_HASH_ALGORITHM__SALT_POSITION: 'suffix',
         EMQX_DASHBOARD__DEFAULT_PASSWORD: '{{ .EMQX_DASHBOARD__DEFAULT_PASSWORD }}',
         EMQX_DASHBOARD__DEFAULT_USERNAME: '{{ .EMQX_DASHBOARD__DEFAULT_USERNAME }}',
       },
       additionalDataFrom=[
+        {
+          extract: {
+            // Needed for argoCD 3.0
+            conversionStrategy: 'Default',
+            decodingStrategy: 'None',
+            metadataPolicy: 'None',
+            nullBytePolicy: 'Ignore',
+            key: 'emqx-users',
+          },
+        },
         {
           extract: {
             // Needed for argoCD 3.0
@@ -151,6 +192,7 @@ function(input=import 'defaultInput.libsonnet')
           {allow, {username, "zigbee2mqtt"}, all, ["zigbee2mqtt/#", "homeassistant/#", "solar/#"]}.
           {allow, {username, "hms"}, all, ["hms800wt2/#", "homeassistant/#", "solar/#"]}.
           {allow, {username, "octoprint"}, all, ["zigbee2mqtt/#", "octoPrint/#"]}.
+          {allow, {username, "silvia"}, all, ["custom/kitchen/#"]}.
 
           {allow, {username, "node-red"}, all, ["#"]}.
 

@@ -1,0 +1,18 @@
+silvia: ENC[AES256_GCM,data:4y3X2kZahY8lMaYVu+k8KoK2+spny7bMb2X0JdWWoqw=,iv:+m9BkMdJMbKSvSVc3dB4vRI1xDPaivmqifoghcZv15k=,tag:MFattukKyy8XpddjIEK7Yw==,type:str]
+sops:
+    encrypted_regex: ^(.*)$
+    lastmodified: "2027-01-02T12:14:29Z"
+    mac: ENC[AES256_GCM,data:6Z3UrmZd7xM65gsZE/sFoP94mZuvRSll8iADsrbhy8bRG9rBwuA/W8tMpxQhx12BOK5kYvWuGjsgN906qhv/IVXtODthq+EcYWVBrngGPN9Lhrk948suMl/ZV290wFsC2Nk4tzI6t+xLnWSB6VZEPsfDAnh5khwl/8rch7UooCw=,iv:dWoSHlVqlT4PwTmNcxgKTcIvDPvfodapG/RPMDFUBCo=,tag:/W4WMa3C0LavMus0XvdaxA==,type:str]
+    pgp:
+        - created_at: "2027-01-02T12:13:10Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            wV4DJK+IA+cNHtcSAQdAvZSzWQ7wh75pCuttB5JobKnRMytR+g5SZd18JvER/0ww
+            cJF2RWXYlpp2zn/N7f6BEcbUO3zfM/gtH4RLt43b+7P6abeoCw2WcOEvOJKGaxmn
+            0lEBNHyIcIJ+JcTXb4um02nQM9RUPXqrXTQqKbRojM69/Cyst3rsE1E+nCajtymo
+            kNFbaenl0XdE/NwGKaRsh/Vy2gDtRMRwCpX4HxPCn3b7R8U=
+            =+GU2
+            -----END PGP MESSAGE-----
+          fp: 7ED71373082E0FE0F90239710233D0893BBB9872
+    version: 3.13.3
