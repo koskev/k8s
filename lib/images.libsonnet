@@ -134,7 +134,7 @@
   container: {
     renovate: {
       image: 'renovate/renovate',
-      tag: '45.49.2@sha256:36209f003fb949f83095fa8b8d93c4fd5c9a7107b8a018ba95c0651161dc1652',
+      tag: '45.61.2@sha256:84115b8d7dd960d39105d958f1f765e0cd55fb9fd235a37f683e1021ea89075f',
     },
     signal_bridge: {
       image: 'dock.mau.dev/mautrix/signal',
