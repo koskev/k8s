@@ -27,5 +27,7 @@ local argocd = import 'argocd.libsonnet';
     argocd.appSettings(name='syncyomi'),
     argocd.appSettings(name='kyverno'),
     argocd.appSettings(name='bookorbit'),
+    // Disabled because it is a hot pile or garbage (moving away from declarative and just using a shitty internal state that messes up everything)
+    // argocd.appSettings(name='hass'),
   ],
 }
